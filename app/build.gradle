@@ -1,0 +1,17 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "io.local.island"
+    compileSdk 35
+    buildToolsVersion "35.0.0"
+
+    defaultConfig {
+        applicationId "io.local.island"
+        minSdk 34
+        targetSdk 35
+        versionCode 25
+        versionName "2.5"
+    }
+}
