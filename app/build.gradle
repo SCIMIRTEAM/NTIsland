@@ -7,6 +7,29 @@ android {
     compileSdk 35
     buildToolsVersion "35.0.0"
 
+    def signingProperties = new Properties()
+    def signingPropertiesFile = System.getenv("NTISLAND_SIGNING_PROPERTIES")
+    if (signingPropertiesFile != null) {
+        signingProperties.load(new FileInputStream(signingPropertiesFile))
+    }
+
+    signingConfigs {
+        release {
+            if (signingPropertiesFile != null) {
+                storeFile file(signingProperties.getProperty("storeFile"))
+                storePassword signingProperties.getProperty("storePassword")
+                keyAlias signingProperties.getProperty("keyAlias")
+                keyPassword signingProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+        }
+    }
+
     defaultConfig {
         applicationId "io.local.island"
         minSdk 34
