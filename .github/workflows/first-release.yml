@@ -19,6 +19,7 @@ jobs:
       - run: |
           printf '%s' "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > "$RUNNER_TEMP/ntisland-release.jks"
           printf '%s\\n' "storeFile=$RUNNER_TEMP/ntisland-release.jks" "storePassword=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" "keyAlias=ntisland-release" "keyPassword=${{ secrets.ANDROID_KEY_PASSWORD }}" > "$RUNNER_TEMP/signing.properties"
+          echo "NTISLAND_SIGNING_PROPERTIES=$RUNNER_TEMP/signing.properties" >> "$GITHUB_ENV"
           chmod +x gradlew
           ./gradlew assembleRelease
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/release/app-release.apk
