@@ -12,10 +12,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - run: mkdir -p $ANDROID_HOME/cmdline-tools/latest
-      - run: curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip -o /tmp/android-sdk.zip && unzip -q /tmp/android-sdk.zip -d /tmp/android-sdk-tools && mv /tmp/android-sdk-tools/cmdline-tools/* $ANDROID_HOME/cmdline-tools/latest/
-      - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
-      - run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - run: mkdir -p $RUNNER_TEMP/android-cli
+      - run: curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip -o /tmp/android-sdk.zip && unzip -q /tmp/android-sdk.zip -d /tmp/android-sdk-tools && mv /tmp/android-sdk-tools/cmdline-tools $RUNNER_TEMP/android-cli/cmdline-tools
+      - run: yes | $RUNNER_TEMP/android-cli/cmdline-tools/bin/sdkmanager --licenses
+      - run: $RUNNER_TEMP/android-cli/cmdline-tools/bin/sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - run: chmod +x gradlew && ./gradlew assembleRelease
       - uses: softprops/action-gh-release@v2
         with:
