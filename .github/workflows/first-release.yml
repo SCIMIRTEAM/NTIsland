@@ -17,8 +17,8 @@ jobs:
       - run: yes | $RUNNER_TEMP/android-cli/cmdline-tools/bin/sdkmanager --sdk_root=$ANDROID_HOME --licenses
       - run: $RUNNER_TEMP/android-cli/cmdline-tools/bin/sdkmanager --sdk_root=$ANDROID_HOME 'platforms;android-35' 'build-tools;35.0.0'
       - run: |
-          printf '%s' "\${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > "$RUNNER_TEMP/ntisland-release.jks"
-          printf '%s\\n' "storeFile=$RUNNER_TEMP/ntisland-release.jks" "storePassword=\${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" "keyAlias=ntisland-release" "keyPassword=\${{ secrets.ANDROID_KEY_PASSWORD }}" > "$RUNNER_TEMP/signing.properties"
+          printf '%s' "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > "$RUNNER_TEMP/ntisland-release.jks"
+          printf '%s\\n' "storeFile=$RUNNER_TEMP/ntisland-release.jks" "storePassword=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" "keyAlias=ntisland-release" "keyPassword=${{ secrets.ANDROID_KEY_PASSWORD }}" > "$RUNNER_TEMP/signing.properties"
           chmod +x gradlew
           ./gradlew assembleRelease
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/release/app-release.apk
